@@ -1,1 +1,1 @@
-TBD
+Download and configure `jfrog` as laid out in https://github.com/spacetelescope/jwst/wiki/Maintaining-Regression-Tests .
