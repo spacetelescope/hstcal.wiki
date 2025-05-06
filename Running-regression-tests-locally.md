@@ -46,3 +46,21 @@ $ pytest tests/ [-n 8] -s -v[vv] --bigdata --slow --basetemp=/path/to/pytest_out
 * `--slow`: Run tests marked as slow.
 * `--basetemp`: Write test output files into the given directory instead of `/tmp`. Files are loaded into this area and processed in subdirectories based on test names. Be careful as this area is destroyed for each new `pytest` run.
 * `&> test_output.log`: Capture `stdout` and `stderr` into the given log file. Monitor with `tail -f test_output.log`, if desired. The `&` tells it to run in the background.
+
+### New reference file
+
+If you are adding a totally new reference file type to the test suite, you have to remember to add it to the `tests/helpers.py` file. Otherwise, the tests will claim they cannot open/read the new file.
+
+### Testing different C executables
+
+If you use Conda/Mamba and installed `calxxx` within the environment, the executables will be in something like this:
+
+```
+/path/to/miniconda3/envs/CALDP-2025.2.1-4+photutils/bin
+```
+
+The tests in Python are not installed with the executables. By default, they look for `calxxx` according to your `PATH`, which includes the Conda/Mamba `bin` directory already. Alternately, you can have the tests look for `calxxx` in non-default places (**BE CAREFUL**), such as:
+
+* hardcoding the full path name to `calxxx` in the test being executed;
+* specifying custom install destination in your `cmake` call (see [INSTALL.md](https://github.com/spacetelescope/hstcal/blob/main/INSTALL.md)) and then prepending that location to your existing `PATH` environment variable (`export PATH="MyNewPath:$PATH"`); or
+* copying the executable(s) you created in your original install directory to the `bin` directory of your Conda/Mamba environment.  
