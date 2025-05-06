@@ -51,6 +51,10 @@ $ pytest tests/ [-n 8] -s -v[vv] --bigdata --slow --basetemp=/path/to/pytest_out
 
 If you are adding a totally new reference file type to the test suite, you have to remember to add it to the `tests/helpers.py` file. Otherwise, the tests will claim they cannot open/read the new file.
 
+### New truth file
+
+Okify currently does not work. Manually copy them over to Artifactory.
+
 ### Testing different C executables
 
 If you use Conda/Mamba and installed `calxxx` within the environment, the executables will be in something like this:
