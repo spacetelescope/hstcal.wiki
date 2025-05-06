@@ -1,6 +1,6 @@
 Download and configure `jfrog` as laid out in https://github.com/spacetelescope/jwst/wiki/Maintaining-Regression-Tests .
 
-To set up local checkout of "big data" to `$HOME`, though it is preferable to store them to a disk that is physically close to the CPU (e.g., `/internal/1`):
+To set up local checkout of "big data" to `$HOME` (though it is preferable to store them to a disk that is physically close to the CPU, e.g., `/internal/1`):
 
 ```sh
 $ mkdir ~/test_bigdata
