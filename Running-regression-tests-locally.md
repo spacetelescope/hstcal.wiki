@@ -22,6 +22,17 @@ $ jfrog rt dl "scsb-hstcal/dev/*" ./
 $ export TEST_BIGDATA=$HOME/test_bigdata/
 ```
 
+The `scsb-hstcal` directory layout is as follows:
+
+```
+scsb-hstcal
+  environment  (dev or n.n.n)
+    instrument (acs | wfc3 | stis)
+      detector (acs: hrc | sbc | wfc, wfc3: ir | uvis)
+        input
+        truth
+```
+
 To run all the tests from `hstcal` source checkout root directory:
 
 ```sh
