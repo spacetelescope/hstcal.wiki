@@ -9,3 +9,9 @@ $ cd ~/test_bigdata/scsb-hstcal
 $ jfrog rt dl "scsb-hstcal/dev/*" ./
 $ export TEST_BIGDATA=$HOME/test_bigdata/
 ```
+
+To run all the tests from `hstcal` source checkout root directory:
+
+```sh
+$ pytest tests/ --bigdata --slow  --basetemp=/path/to/pytest_output/
+```
