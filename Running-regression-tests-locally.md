@@ -1,3 +1,15 @@
+Build `calxxx` and install test dependencies as instructed in https://github.com/spacetelescope/hstcal/blob/main/INSTALL.md .
+
+Set up environment variables and CRDS as instructed in https://github.com/spacetelescope/hstcal/blob/main/README.md . Example:
+
+```sh
+export jref="/grp/crds/cache/references/hst/"
+export iref="/grp/crds/cache/references/hst/"
+export oref="/grp/crds/cache/references/hst/"
+export CRDS_PATH="/path/to/local/crds_cache"
+export CRDS_SERVER_URL="https://hst-crds.stsci.edu"
+```
+
 Download and configure `jfrog` as laid out in https://github.com/spacetelescope/jwst/wiki/Maintaining-Regression-Tests .
 
 To set up local checkout of "big data" to `$HOME` (though it is preferable to store them to a disk that is physically close to the CPU, e.g., `/internal/1`):
