@@ -36,12 +36,12 @@ scsb-hstcal
 To run all the tests from `hstcal` source checkout root directory:
 
 ```sh
-$ pytest tests/ [-n 8] -s -v[vv] --bigdata --slow --basetemp=/path/to/pytest_output/ &> test_output.log
+$ pytest tests/ [-n 8] -s -v[v] --bigdata --slow --basetemp=/path/to/pytest_output/ &> test_output.log
 ```
 
 * `-n 8`: Use 8 CPUs. Find out how many you have first using `nproc` before you set the number, preferably at most 1 less than max.
 * `-s`: Shows screen output.
-* `-v`: More verbose. Add more `v`'s for even more.
+* `-v`: More verbose. Add another `v` for even more.
 * `--bigdata`: Run tests that need `TEST_BIGDATA` defined to know where to locate the input FITS files.
 * `--slow`: Run tests marked as slow.
 * `--basetemp`: Write test output files into the given directory instead of `/tmp`. Files are loaded into this area and processed in subdirectories based on test names. Be careful as this area is destroyed for each new `pytest` run.
