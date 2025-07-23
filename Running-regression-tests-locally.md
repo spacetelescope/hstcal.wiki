@@ -36,7 +36,7 @@ scsb-hstcal
 To run all the tests from `hstcal` source checkout root directory:
 
 ```sh
-$ pytest tests/ [-n 8] -s -v[v] --bigdata --slow --basetemp=/path/to/pytest_output/ &> test_output.log
+$ pytest tests/ [-n 8] -s -v[v] --bigdata --slow [--run-slow] --basetemp=/path/to/pytest_output/ &> test_output.log
 ```
 
 * `-n 8`: Use 8 CPUs. Find out how many you have first using `nproc` before you set the number, preferably at most 1 less than max.
@@ -44,6 +44,7 @@ $ pytest tests/ [-n 8] -s -v[v] --bigdata --slow --basetemp=/path/to/pytest_outp
 * `-v`: More verbose. Add another `v` for even more.
 * `--bigdata`: Run tests that need `TEST_BIGDATA` defined to know where to locate the input FITS files.
 * `--slow`: Run tests marked as slow.
+* `--run-slow`: Need this for `--slow` to work if you have `pytest-astropy` installed; see https://github.com/spacetelescope/ci_watson/issues/83
 * `--basetemp`: Write test output files into the given directory instead of `/tmp`. Files are loaded into this area and processed in subdirectories based on test names. Be careful as this area is destroyed for each new `pytest` run.
 * `&> test_output.log`: Capture `stdout` and `stderr` into the given log file. Monitor with `tail -f test_output.log`, if desired. The `&` tells it to run in the background.
 
