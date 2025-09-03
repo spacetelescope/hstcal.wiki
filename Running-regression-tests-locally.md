@@ -56,6 +56,15 @@ If you are adding a totally new reference file type to the test suite, you have 
 
 Okify currently does not work. Manually copy them over to Artifactory.
 
+### Re-sync local TEST_BIGDATA
+
+This is useful to do when truths have changed in Artifactory and you want to run the tests locally as well.
+
+```
+$ cd ~/test_bigdata/scsb-hstcal
+$ jfrog rt dl "scsb-hstcal/dev/*" ./ --sync-deletes dev
+```
+
 ### Testing different C executables
 
 If you use Conda/Mamba and installed `calxxx` within the environment, the executables will be in something like this:
